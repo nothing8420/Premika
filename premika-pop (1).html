@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4dc">
+<title>Premika</title>
+<style>
+/* =====================================================================
+   🎨 COLOURS — change these lines to restyle the whole app.
+   (Users can also pick a theme in the app: Me → Theme. See THEMES in the script.)
+   ===================================================================== */
+:root{--bg:#fff4dc;--tx:#14110f;--line:#14110f;--card:#ffffff;--c1:#ffd23f;--c2:#ff5d8f;--c3:#3a86ff;--hot:#ff3b5c;--mut:#6f675b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'Trebuchet MS',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;overflow:hidden}
+body{background-image:radial-gradient(color-mix(in srgb,var(--line) 14%,transparent) 1.4px,transparent 1.4px);background-size:20px 20px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}.hidden{display:none!important}
+.view{position:fixed;inset:0;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.glass{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:4px 4px 0 var(--line)}
+.grad{background:var(--c1)}.gt{color:var(--tx)}
+.btn{width:100%;padding:14px;border-radius:16px;font-weight:900;color:#14110f;background:var(--c1);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);margin-top:14px;transition:transform .08s,box-shadow .08s;text-transform:uppercase;letter-spacing:.5px;font-size:.85rem}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--line)}.btn.alt{background:var(--card);color:var(--tx)}.btn.sm{width:auto;padding:8px 13px;margin:0;font-size:.72rem;border-radius:14px;box-shadow:3px 3px 0 var(--line)}.btn:disabled{opacity:.5}
+input,textarea{width:100%;padding:13px 14px;margin-top:10px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--tx);font:inherit;outline:none;box-shadow:3px 3px 0 var(--line)}
+input:focus,textarea:focus{background:color-mix(in srgb,var(--c1) 25%,var(--card))}textarea{resize:none;height:80px}
+.msg{font-size:.85rem;color:var(--hot);margin-top:10px;min-height:1.2em}.msg.ok{color:#139a5b}
+.link{color:var(--tx);text-decoration:underline;font-size:.85rem;margin-top:14px}
+/* auth */
+#auth{display:flex;align-items:center;justify-content:center}.acard{width:100%;max-width:400px;padding:24px;text-align:center}
+.stk{font-size:2rem;letter-spacing:6px;margin-bottom:4px}
+.logo{font-size:2.3rem;font-weight:900;letter-spacing:1px;display:inline-block;padding:2px 14px;background:var(--c2);color:#fff;border:3px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line);transform:rotate(-2deg)}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:16px;background:var(--card);border:3px solid var(--line);margin-top:14px}.tabs button{flex:1;padding:9px;border-radius:11px;font-weight:900}.tabs .on{background:var(--c3);color:#fff}
+.or{margin:16px 0 0;color:var(--mut);font-size:.8rem}
+/* shell */
+#app{padding:0}.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.top .logo{font-size:1.15rem;padding:1px 10px}.coin{padding:7px 13px;border-radius:20px;font-weight:900;font-size:.85rem;background:var(--c1)}
+#page{padding:0 16px 120px}
+.nav{position:fixed;left:50%;translate:-50% 0;width:min(94vw,440px);bottom:calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;padding:6px;border-radius:30px;z-index:6;background:var(--card);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0;border-radius:20px;font-size:.62rem;font-weight:900;color:var(--mut)}.nav span{font-size:1.2rem}
+.nav button.on{background:var(--c1);color:#14110f}
+.nav .golive{flex:none;width:64px;height:64px;margin:-30px 6px 0;border-radius:50%;background:var(--c2);color:#fff;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);font-size:.6rem}.nav .golive span{font-size:1.5rem}
+h1{font-size:1.5rem;font-weight:900}h2{font-size:1.1rem;margin:20px 0 10px;font-weight:900;display:inline-block;background:var(--c1);padding:2px 10px;border-radius:10px;border:2px solid var(--line);transform:rotate(-1deg)}.sub{color:var(--mut);font-size:.78rem;font-weight:700}
+.hello{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 6px}
+.golive-card{display:block;width:100%;text-align:left;margin-top:14px;padding:16px;border-radius:22px;background:var(--c2);color:#fff;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line)}.golive-card b{display:block;font-size:1.05rem}.golive-card span{font-size:.8rem;opacity:.95}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rcard{position:relative;padding:14px 12px;border-radius:22px;background:var(--cv,var(--c1));border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);cursor:pointer;min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;color:#14110f}
+.rcard .em{position:absolute;top:8px;right:10px;font-size:2.2rem}.rcard .nm{font-size:1rem;white-space:normal;line-height:1.15}.rcard .sub{color:#14110fcc}.rcard:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.rcard .live{position:absolute;top:10px;left:10px}
+.live{font-size:.62rem;padding:3px 8px;border-radius:20px;background:var(--hot);color:#fff;border:2px solid var(--line);font-weight:900}
+.row{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:12px;border-radius:18px}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#14110f;background:var(--c1) center/cover;border:3px solid var(--line);position:relative}
+.av.on::after{content:"";position:absolute;right:-3px;bottom:-3px;width:14px;height:14px;border-radius:50%;background:#2ee66b;border:3px solid var(--line)}
+.grow{flex:1;min-width:0}.nm{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:20px;text-align:center;color:var(--mut);font-size:.88rem;border-radius:18px;background:var(--card);border:3px dashed var(--line);grid-column:1/-1}
+.hs{display:flex;gap:14px;overflow-x:auto;padding:4px 4px 10px}.story{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;font-size:.68rem;cursor:pointer}.story .av{width:56px;height:56px}
+.dot{display:inline-block;min-width:18px;padding:2px 6px;border-radius:10px;background:var(--hot);color:#fff;font-size:.7rem;text-align:center}
+/* room — a round stage with seats around it */
+#room{z-index:20;display:flex;flex-direction:column;padding:0;background:var(--c3);background-image:radial-gradient(#ffffff40 2px,transparent 2px);background-size:22px 22px}
+.rhead{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 6px}.rhead button{width:40px;height:40px;border-radius:50%;font-size:1.1rem}
+#room .nm,#room .sub{color:#fff;text-shadow:0 2px 0 #14110f}
+.stage{position:relative;width:min(92vw,380px);height:min(92vw,380px);margin:6px auto 0;flex:none}
+.stage::before{content:"";position:absolute;inset:11%;border-radius:50%;border:3px dashed #fff;opacity:.7}
+.seat{position:absolute;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:3px;width:78px;cursor:pointer}
+.seat .av{width:60px;height:60px;font-size:1.2rem;background:#ffffffcc;color:var(--mut)}.seat.owner .av{width:84px;height:84px;font-size:1.6rem}
+.seat.full .av{background:var(--c1);color:#14110f}
+.seat b{font-size:.66rem;background:var(--card);color:var(--tx);padding:1px 7px;border-radius:10px;border:2px solid var(--line);max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crown{position:absolute;top:-20px;font-style:normal;font-size:1.4rem}.hnd{position:absolute;right:-8px;top:-6px;font-style:normal;font-size:1.1rem}
+.seat.talk .av{animation:talk .9s ease-in-out infinite}@keyframes talk{0%,100%{box-shadow:0 0 0 0 #2ee66b}50%{box-shadow:0 0 0 9px #2ee66b55}}
+.vt{text-align:center;margin-top:2px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}#fx span{position:absolute;bottom:130px;font-size:2.2rem;animation:fl 2.4s ease-out forwards}@keyframes fl{to{transform:translateY(-55vh) rotate(20deg);opacity:0}}
+#rchat{flex:1;min-height:0;overflow-y:auto;padding:6px 14px;display:flex;flex-direction:column;gap:6px}
+.bub{align-self:flex-start;max-width:85%;padding:6px 12px;border-radius:16px 16px 16px 4px;background:var(--card);color:var(--tx);border:2px solid var(--line);font-size:.84rem}.bub b{color:var(--c3)}
+.send{display:flex;gap:8px;padding:6px 14px}.send input{margin:0}.send button{width:50px;border-radius:14px;background:var(--c1);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);font-weight:900;color:#14110f}
+.bar{display:flex;justify-content:center;align-items:center;gap:16px;padding:8px 14px calc(14px + env(safe-area-inset-bottom))}
+.bar button{width:52px;height:52px;border-radius:50%;font-size:1.3rem;background:var(--card);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line)}.bar button.act{background:var(--c1)}.bar button.rec{background:var(--hot)}.bar .mic{width:68px;height:68px;font-size:1.7rem;background:var(--c2)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(20,17,15,.55);display:flex;align-items:flex-end}
+.sheet>div{width:100%;padding:18px 16px calc(22px + env(safe-area-inset-bottom));background:var(--bg);color:var(--tx);border-radius:26px 26px 0 0;border:3px solid var(--line);border-bottom:0}
+.sheet.c{align-items:center;padding:20px}.sheet.c>div{border-radius:24px;border:3px solid var(--line);box-shadow:5px 5px 0 var(--line)}
+.emo{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.emo button{font-size:1.9rem;padding:6px;border-radius:14px;background:var(--card);border:3px solid var(--line)}
+/* dm */
+#dm{z-index:20;display:flex;flex-direction:column;padding:0;background:var(--bg)}
+#dmbox{flex:1;overflow-y:auto;padding:10px 14px}.m{max-width:78%;padding:9px 13px;border-radius:18px;margin-bottom:9px;font-size:.92rem;word-break:break-word;border:3px solid var(--line)}
+.m.me{margin-left:auto;background:var(--c1);color:#14110f;border-bottom-right-radius:4px}.m.th{background:var(--card);border-bottom-left-radius:4px}.m small{display:block;font-size:.6rem;opacity:.6;margin-top:2px}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));translate:-50% -100px;z-index:99;padding:11px 18px;border-radius:30px;background:var(--c1);color:#14110f;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);font-size:.86rem;max-width:90vw;transition:translate .35s}#toast.on{translate:-50% 0}
+.sw{display:flex;gap:12px;margin-top:8px}.sw button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);box-shadow:3px 3px 0 var(--line)}.sw button.on{outline:4px solid var(--c2);outline-offset:2px}
+
+.seg{display:flex;gap:6px;padding:5px;border-radius:18px;background:var(--card);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);margin-bottom:14px}.seg button{flex:1;padding:9px 2px;font-size:.72rem;font-weight:900;border-radius:12px}.seg .on{background:var(--c3);color:#fff}.seg i{font-style:normal;background:var(--hot);color:#fff;border-radius:9px;padding:0 6px;margin-left:3px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:4px 4px 0 var(--line)}.pcard:nth-child(odd){rotate:-1.5deg}.pcard:nth-child(even){rotate:1.5deg}.pcard .av{width:64px;height:64px;font-size:1.4rem}.pcard .btn{margin-top:6px}.pcard .nm{max-width:100%}
+.chatrow{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:12px;background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:4px 4px 0 var(--line);cursor:pointer}.chatrow:nth-child(3n+1){background:color-mix(in srgb,var(--c1) 35%,var(--card))}.chatrow:nth-child(3n+2){background:color-mix(in srgb,var(--c2) 25%,var(--card))}.chatrow:nth-child(3n){background:color-mix(in srgb,var(--c3) 25%,var(--card))}.chatrow:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.pbanner{height:120px;border-radius:26px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);background:repeating-linear-gradient(45deg,var(--c3) 0 14px,color-mix(in srgb,var(--c3) 78%,#fff) 14px 28px);margin-top:6px}
+.pme{margin:-46px 14px 0;padding:56px 14px 16px;text-align:center;position:relative;background:var(--card);border:3px solid var(--line);border-radius:24px;box-shadow:4px 4px 0 var(--line)}.pme .av{position:absolute;top:-46px;left:50%;translate:-50% 0;width:92px;height:92px;font-size:2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{padding:12px 4px;text-align:center;border:3px solid var(--line);border-radius:18px;box-shadow:3px 3px 0 var(--line);background:var(--c1);color:#14110f}.stat:nth-child(2){background:var(--c2);color:#fff}.stat:nth-child(3){background:var(--c3);color:#fff}.stat b{display:block;font-size:1.2rem}.stat span{font-size:.65rem}
+.menu{margin-top:16px;display:flex;flex-direction:column;gap:12px}.menu button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--card);border:3px solid var(--line);box-shadow:3px 3px 0 var(--line);text-align:left;font-weight:900;width:100%}.menu button span{font-size:1.4rem}
+</style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div class="view" id="auth"><div class="acard glass">
+  <div class="stk">🎙️🎧💬🎉</div><div class="logo">PREMIKA</div><p class="sub" style="margin-top:10px">Talk. Laugh. Party. Repeat.</p>
+  <button class="btn" id="g-btn" style="margin-top:20px">Continue with Google</button>
+  <p class="or">or use email</p>
+  <div class="tabs"><button id="t-login" class="on">Login</button><button id="t-reg">Register</button></div>
+  <form id="f-em" novalidate>
+    <input id="em" type="email" placeholder="Email address" autocomplete="email" autocapitalize="none">
+    <input id="pw" type="password" placeholder="Password (min 8 characters)" autocomplete="current-password">
+    <input id="pw2" class="hidden" type="password" placeholder="Confirm password" autocomplete="new-password">
+    <button class="btn" id="em-go" type="submit">Login</button>
+  </form>
+  <button class="link" id="forgot">Forgot password?</button>
+  <div class="msg" id="a-msg">Loading…</div>
+</div></div>
+
+<!-- MAIN APP -->
+<div class="view hidden" id="app">
+  <div class="top"><div class="logo">PREMIKA</div><div class="coin glass">🪙 <span id="coins">0</span></div></div>
+  <div id="page"></div>
+  <nav class="nav glass" id="nav"></nav>
+</div>
+
+<!-- VOICE ROOM -->
+<div class="view hidden" id="room">
+  <div class="rhead"><button class="glass" id="r-back">‹</button><div class="grow"><div class="nm" id="r-name"></div><div class="sub" id="r-info"></div></div><button class="glass" id="r-menu">⋯</button></div>
+  <div class="stage" id="seats"></div>
+  <div class="sub vt" id="r-voice"></div>
+  <div id="rchat"></div>
+  <form class="send" id="r-form"><input id="r-in" placeholder="Say something…" maxlength="300" autocomplete="off"><button>➤</button></form>
+  <div class="bar"><button id="b-hand" aria-label="Raise hand">✋</button><button id="b-spk" class="act" aria-label="Speaker">🔊</button><button id="b-mic" class="mic" aria-label="Mic">🎤</button><button id="b-react" aria-label="Reactions">😍</button></div>
+</div>
+<div id="fx"></div>
+
+<!-- PRIVATE CHAT -->
+<div class="view hidden" id="dm">
+  <div class="rhead"><button class="glass" id="d-back">‹</button><div class="grow"><div class="nm" id="d-name"></div><div class="sub" id="d-st"></div></div></div>
+  <div id="dmbox"></div>
+  <form class="send" id="d-form"><input id="d-in" placeholder="Message…" maxlength="500" autocomplete="off"><button class="grad" style="color:#06121a;font-weight:900">➤</button></form>
+</div>
+
+<div class="sheet hidden" id="sheet"><div id="sheet-in"></div></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+<script>
+/* =====================================================================
+   ✏️ CONNECTION — same Supabase project and LiveKit token function as your old file
+   ===================================================================== */
+const SUPABASE_URL="https://vlpeysngfrrujvztbnqe.supabase.co";
+const SUPABASE_KEY="sb_publishable_DNyEEOK-geIDO4oBNDDWmg_wxK-31jW";
+const LIVEKIT_TOKEN_URL=SUPABASE_URL+"/functions/v1/livekit-token";
+const APP_URL=location.origin+location.pathname;   // returns to THIS same page after Google/email login. Add this exact address (or https://nothing8420.github.io/Premika/**) in Supabase → Authentication → URL Configuration → Redirect URLs
+/* 🎨 Themes — [background, text, colour1, colour2, colour3, card]. Add your own line to create more. */
+const THEMES={Pop:["#fff4dc","#14110f","#ffd23f","#ff5d8f","#3a86ff","#ffffff"],Mint:["#e4fff1","#0d2b1f","#3ddc97","#ffd23f","#7c5cff","#ffffff"],Bubblegum:["#ffe3f1","#2a0f1e","#ff7eb6","#8a5cff","#ffd23f","#ffffff"],Night:["#17142e","#f4f1ff","#ffd23f","#ff5d8f","#3a86ff","#262150"]};
+/* ===================================================================== */
+
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+const amsg=(t,ok)=>{const m=$('a-msg');m.textContent=t;m.className='msg'+(ok?' ok':'')};
+function applyTheme(n){const t=THEMES[n]||THEMES.Pop,r=document.documentElement.style;['--bg','--tx','--c1','--c2','--c3','--card'].forEach((k,i)=>r.setProperty(k,t[i]));r.setProperty('--line',t[1]);localStorage.setItem('premika_theme2',THEMES[n]?n:'Pop');document.querySelector('meta[name=theme-color]').content=t[0]}
+applyTheme(localStorage.getItem('premika_theme2')||'Pop');
+
+let sb,user=null,me=null,tab='home',coins=0,recovering=/type=recovery/.test(location.hash),hb=null;
+const init=n=>(n||'?').trim()[0]?.toUpperCase()||'?';
+const nameOf=p=>p?.display_name||p?.username||'User';
+const av=(p,on)=>`<div class="av ${on?'on':''}" style="${p?.avatar_url?`background-image:url('${esc(p.avatar_url)}')`:''}">${p?.avatar_url?'':esc(init(nameOf(p)))}</div>`;
+const ago=d=>{const s=(Date.now()-new Date(d))/1000;return s<60?'just now':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':new Date(d).toLocaleDateString()};
+async function profilesByIds(ids){ids=[...new Set(ids)].filter(Boolean);if(!ids.length)return{};const {data}=await sb.from('profiles').select('id,username,display_name,avatar_url,bio').in('id',ids);return Object.fromEntries((data||[]).map(p=>[p.id,p]))}
+async function presenceOf(ids){if(!ids.length)return{};const {data}=await sb.from('user_presence').select('user_id,is_online,last_seen').in('user_id',ids);return Object.fromEntries((data||[]).map(p=>[p.user_id,p]))}
+const isOn=p=>p?.is_online&&Date.now()-new Date(p.last_seen)<150000;
+
+/* ============================ AUTH ============================ */
+let mode='login';
+function setMode(m){mode=m;$('t-login').classList.toggle('on',m==='login');$('t-reg').classList.toggle('on',m==='reg');$('pw2').classList.toggle('hidden',m!=='reg');$('em-go').textContent=m==='reg'?'Create account':'Login';amsg('')}
+$('t-login').onclick=()=>setMode('login');$('t-reg').onclick=()=>setMode('reg');
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+$('g-btn').onclick=async()=>{const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:APP_URL}});if(error)amsg(error.message)};
+$('f-em').onsubmit=async e=>{e.preventDefault();const email=$('em').value.trim().toLowerCase(),pw=$('pw').value,b=$('em-go');
+  if(!okMail(email))return amsg('Sahi email likhein.');if(pw.length<8)return amsg('Password kam az kam 8 characters ka ho.');
+  if(mode==='reg'&&pw!==$('pw2').value)return amsg('Passwords match nahi karte.');
+  b.disabled=true;try{
+    if(mode==='reg'){const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:APP_URL}});if(error)throw error;
+      if(data.user&&data.user.identities&&data.user.identities.length===0)amsg('Yeh email pehle se registered hai. Login ya Forgot password use karein.');
+      else if(!data.session){amsg('Account ban gaya ✅ Email mein verification link dabayein, phir login karein.',true);setMode('login')}}
+    else{const {error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error}
+  }catch(err){const m=String(err.message||err);amsg(/invalid login/i.test(m)?'Email ya password galat hai. Pehle Google se login kiya tha to Google button ya Forgot password use karein.':/not confirmed/i.test(m)?'Pehle email verify karein (inbox/spam).':m)}
+  b.disabled=false};
+$('forgot').onclick=async()=>{const email=$('em').value.trim().toLowerCase();if(!okMail(email))return amsg('Upar email likhein, phir Forgot password dabayein.');
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:APP_URL});amsg(error?error.message:'Agar email registered hai to reset link bhej diya gaya hai.',!error)};
+function recoverySheet(){sheet(`<h2 style="margin-top:0">Set new password 🔐</h2><input id="np" type="password" placeholder="New password (min 8)"><input id="np2" type="password" placeholder="Confirm password"><div class="msg" id="nmsg"></div><button class="btn" id="nsave">Save password</button>`,true,true);
+  $('nsave').onclick=async()=>{const a=$('np').value;if(a.length<8)return $('nmsg').textContent='Min 8 characters.';if(a!==$('np2').value)return $('nmsg').textContent='Passwords match nahi karte.';
+    const {data,error}=await sb.auth.updateUser({password:a});if(error)return $('nmsg').textContent=error.message;recovering=false;closeSheet();toast('Password updated ✅');ui(data.user)}}
+
+/* ============================ SESSION ============================ */
+async function ui(u){
+  clearInterval(hb);
+  if(!u){user=me=null;$('app').classList.add('hidden');$('auth').classList.remove('hidden');if($('a-msg').textContent==='Loading…')amsg('');return}
+  user=u;
+  try{const {data}=await sb.rpc('premika_user_is_blocked');if(data===true){await sb.auth.signOut();amsg('Aap ka account restricted hai.');return}}catch(e){}
+  $('auth').classList.add('hidden');$('app').classList.remove('hidden');
+  const {data,error}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
+  if(error){toast('Profile error: '+error.message);return}
+  me=data;if(!me||!me.username){usernameSheet();return}
+  startApp()}
+function usernameSheet(){sheet(`<h2 style="margin-top:0">Choose a username ✨</h2><p class="sub">Unique, 3-20 letters, numbers or _</p><input id="un" maxlength="20" autocapitalize="none" placeholder="username" value="${esc(me?.username||'')}"><div class="msg" id="umsg"></div><button class="btn" id="usave">Continue</button>`,true,true);
+  $('usave').onclick=async()=>{const un=$('un').value.trim().toLowerCase();if(!/^[a-z0-9_]{3,20}$/.test(un))return $('umsg').textContent='3-20 characters: letters, numbers, _';
+    const q=me?sb.from('profiles').update({username:un}).eq('id',user.id):sb.from('profiles').insert({id:user.id,username:un});
+    const {data,error}=await q.select().single();if(error)return $('umsg').textContent=/duplicate|unique/i.test(error.message)?'Yeh username pehle se liya hua hai.':error.message;
+    me=data;closeSheet();startApp()}}
+function startApp(){
+  $('nav').innerHTML=`<button data-t="home"><span>🧭</span>Discover</button><button data-t="friends"><span>👥</span>Friends</button><button class="golive" data-live="1"><span>🎙️</span>GO LIVE</button><button data-t="chat"><span>💬</span>Inbox</button><button data-t="me"><span>😎</span>Me</button>`;
+  setTab(tab);wallet();const beat=()=>sb.from('user_presence').upsert({user_id:user.id,is_online:true,last_seen:new Date().toISOString()},{onConflict:'user_id'});beat();hb=setInterval(beat,60000);
+  openInviteFromUrl()}
+async function wallet(){const {data}=await sb.from('wallets').select('balance').eq('user_id',user.id).maybeSingle();coins=data?.balance||0;$('coins').textContent=Number(coins).toLocaleString()}
+addEventListener('pagehide',()=>{if(user)sb.from('user_presence').upsert({user_id:user.id,is_online:false,last_seen:new Date().toISOString()},{onConflict:'user_id'})});
+
+/* ============================ SHEETS ============================ */
+let sheetLock=false;
+function sheet(html,center,lock){sheetLock=!!lock;const s=$('sheet');s.className='sheet'+(center?' c':'');$('sheet-in').innerHTML=html;s.onclick=e=>{if(e.target===s&&!sheetLock)closeSheet()}}
+const closeSheet=()=>{sheetLock=false;$('sheet').classList.add('hidden')};
+
+/* ============================ TABS ============================ */
+$('nav').onclick=e=>{if(e.target.closest('[data-live]'))return myRoom();const b=e.target.closest('[data-t]');if(b)setTab(b.dataset.t)};
+function setTab(t){tab=t;[...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('page').scrollTop=0;window.scrollTo(0,0);({home:pHome,rooms:pRooms,friends:pFriends,chat:pChat,me:pMe})[t]()}
+const page=h=>$('page').innerHTML=h;
+const spin='<div class="empty">Loading…</div>';
+
+async function friendIds(){const {data,error}=await sb.from('friend_requests').select('sender_id,receiver_id').eq('status','accepted').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`);
+  if(error)throw error;return [...new Set((data||[]).map(r=>r.sender_id===user.id?r.receiver_id:r.sender_id))]}
+const roomRow=(r,o)=>`<div class="glass row" data-room="${r.id}"><div class="av" style="font-size:1.4rem">🎙️</div><div class="grow"><div class="nm">${esc(r.name)}</div><div class="sub">by ${esc(nameOf(o))}</div></div><span class="live">LIVE</span></div>`;
+
+const COVERS=[['#ffd23f','🎤'],['#ff8fb1','🎶'],['#7db3ff','🎮'],['#6df0b0','💬'],['#c3a6ff','🌙'],['#ffb561','🔥']];
+async function pHome(){
+  page(`<div class="hello"><div><div class="sub">Assalam o Alaikum 👋</div><h1>${esc(nameOf(me))}</h1></div>${av(me)}</div>
+  <input id="rq" placeholder="🔍 Search party rooms…">
+  <button class="golive-card" data-golive="1"><b>🎙️ Start your own party room</b><span>Invite friends, grab a seat and talk live →</span></button>
+  <h2>Live now</h2><div id="rl" class="rgrid">${spin}</div>
+  <h2>Friends online</h2><div id="h-fr" class="hs">${spin}</div>`);
+  let all=[],ow={};
+  const draw=()=>{const q=$('rq').value.trim().toLowerCase(),l=all.filter(r=>r.name.toLowerCase().includes(q));
+    $('rl').innerHTML=l.length?l.map((r,i)=>{const c=COVERS[i%COVERS.length];return `<div class="rcard" data-room="${r.id}" style="--cv:${c[0]}"><span class="live">● LIVE</span><span class="em">${c[1]}</span><div class="nm">${esc(r.name)}</div><div class="sub">by ${esc(nameOf(ow[r.owner_id]))}</div></div>`}).join(''):'<div class="empty">No rooms yet. Tap GO LIVE to start the first party! 🎉</div>'};
+  $('rq').oninput=draw;
+  try{const {data,error}=await sb.from('rooms').select('id,name,owner_id,is_public,status').eq('is_public',true).order('created_at',{ascending:false}).limit(50);if(error)throw error;all=data;ow=await profilesByIds(all.map(r=>r.owner_id));if($('rl'))draw()}catch(e){if($('rl'))$('rl').innerHTML=`<div class="empty">${esc(e.message)}</div>`}
+  try{const ids=await friendIds(),pr=await presenceOf(ids),on=ids.filter(i=>isOn(pr[i])),ps=await profilesByIds(on);
+    if($('h-fr'))$('h-fr').innerHTML=on.length?on.map(i=>`<div class="story" data-chat="${i}">${av(ps[i],1)}<span>${esc(nameOf(ps[i]).slice(0,9))}</span></div>`).join(''):'<div class="empty" style="min-width:230px">No friends online right now.</div>'}catch(e){if($('h-fr'))$('h-fr').innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+
+/* ---------- Rooms list ---------- */
+async function pRooms(){
+  page(`<h2 style="margin-top:6px">Party Rooms 🎙️</h2><button class="btn" id="mk">＋ Create / open my room</button><input id="rq" placeholder="Search rooms…"><div id="rl" style="margin-top:12px">${spin}</div>`);
+  $('mk').onclick=myRoom;let all=[],ow={};
+  const draw=()=>{const q=$('rq').value.trim().toLowerCase(),l=all.filter(r=>r.name.toLowerCase().includes(q));$('rl').innerHTML=l.length?l.map(r=>roomRow(r,ow[r.owner_id])).join(''):'<div class="glass empty">No rooms found.</div>'};
+  $('rq').oninput=draw;
+  try{const {data,error}=await sb.from('rooms').select('id,name,owner_id,is_public,status').eq('is_public',true).order('created_at',{ascending:false}).limit(50);if(error)throw error;all=data;ow=await profilesByIds(all.map(r=>r.owner_id));draw()}catch(e){$('rl').innerHTML=`<div class="glass empty">${esc(e.message)}</div>`}}
+async function myRoom(){
+  const {data:ex,error}=await sb.from('rooms').select('id,name,owner_id,is_public,status').eq('owner_id',user.id).limit(1);if(error)return toast(error.message);
+  if(ex&&ex.length)return enterRoom(ex[0]);
+  sheet(`<h2 style="margin-top:0">Create your room</h2><input id="rn" maxlength="40" placeholder="Room name"><div class="msg" id="rmsg"></div><button class="btn" id="rgo">Create & enter</button>`,true);
+  $('rgo').onclick=async()=>{const name=$('rn').value.trim();if(name.length<2)return $('rmsg').textContent='Room name likhein.';
+    const {data,error}=await sb.from('rooms').insert({name,owner_id:user.id,is_public:true,status:'active'}).select().single();if(error)return $('rmsg').textContent=error.message;closeSheet();enterRoom(data)}}
+async function openInviteFromUrl(){const id=new URLSearchParams(location.search).get('room');if(!id)return;const {data}=await sb.from('rooms').select('id,name,owner_id').eq('id',id).maybeSingle();if(data)enterRoom(data)}
+
+/* ---------- People (Find / Requests / Friends) ---------- */
+let fTab='find';
+const pcard=(p,btns,on)=>`<div class="pcard">${av(p,on)}<div class="nm">${esc(nameOf(p))}</div><div class="sub">@${esc(p?.username)}</div>${btns}</div>`;
+async function pFriends(){
+  page(`<h1 style="margin:6px 0 12px">People 🎈</h1><div class="seg"><button data-ft="find">🔍 Find</button><button data-ft="req">💌 Requests<i id="rc" class="hidden"></i></button><button data-ft="all">👥 Friends</button></div><div id="fbody"></div>`);
+  document.querySelectorAll('[data-ft]').forEach(b=>{b.classList.toggle('on',b.dataset.ft===fTab);b.onclick=()=>{fTab=b.dataset.ft;pFriends()}});
+  const body=$('fbody');
+  sb.from('friend_requests').select('id',{count:'exact',head:true}).eq('receiver_id',user.id).eq('status','pending').then(({count})=>{if(count&&$('rc')){$('rc').textContent=count;$('rc').classList.remove('hidden')}});
+  if(fTab==='find'){body.innerHTML='<input id="fq" placeholder="Type a username (min 3 letters)…" autocapitalize="none"><div id="fres" class="pgrid"><div class="empty">Search a username to find people 🔎</div></div>';let t;
+    $('fq').oninput=e=>{clearTimeout(t);const q=e.target.value.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');if(q.length<3){$('fres').innerHTML='<div class="empty">Search a username to find people 🔎</div>';return}
+      t=setTimeout(async()=>{const {data,error}=await sb.from('profiles').select('id,username,display_name,avatar_url').ilike('username',q+'%').neq('id',user.id).limit(14);
+        $('fres').innerHTML=error?`<div class="empty">${esc(error.message)}</div>`:data.length?data.map(p=>pcard(p,`<button class="btn sm" data-add="${p.id}">＋ Add</button>`)).join(''):'<div class="empty">No users found.</div>'},300)}}
+  if(fTab==='req'){body.innerHTML=`<div class="pgrid">${spin}</div>`;try{const {data,error}=await sb.from('friend_requests').select('id,sender_id').eq('receiver_id',user.id).eq('status','pending');if(error)throw error;const ps=await profilesByIds(data.map(r=>r.sender_id));
+    body.innerHTML=data.length?`<div class="pgrid">${data.map(r=>pcard(ps[r.sender_id],`<button class="btn sm" data-acc="${r.id}">✔ Accept</button><button class="btn sm alt" data-rej="${r.id}" style="margin-top:6px">✕ Decline</button>`)).join('')}</div>`:'<div class="empty">No pending requests 🎉</div>'}catch(e){body.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+  if(fTab==='all'){body.innerHTML=`<div class="pgrid">${spin}</div>`;try{const ids=await friendIds(),ps=await profilesByIds(ids),pr=await presenceOf(ids);
+    body.innerHTML=ids.length?`<div class="pgrid">${ids.map(i=>pcard(ps[i],`<button class="btn sm" data-chat="${i}">💬 Message</button>`,isOn(pr[i]))).join('')}</div>`:'<div class="empty">No friends yet. Use Find to add your first friend 🤝</div>'}catch(e){body.innerHTML=`<div class="empty">${esc(e.message)}</div>`}}}
+async function addFriend(id,btn){btn.disabled=true;const {data:ex}=await sb.from('friend_requests').select('id').or(`and(sender_id.eq.${user.id},receiver_id.eq.${id}),and(sender_id.eq.${id},receiver_id.eq.${user.id})`);
+  if(ex&&ex.length){btn.textContent='Already requested';return}
+  const {error}=await sb.from('friend_requests').insert({sender_id:user.id,receiver_id:id,status:'pending'});btn.textContent=error?'Error':'Sent ✔';if(error)toast(error.message)}
+async function answerReq(id,status){const {error}=await sb.from('friend_requests').update({status}).eq('id',id).eq('receiver_id',user.id);if(error)return toast(error.message);pFriends()}
+
+/* ---------- Inbox + private chat ---------- */
+async function pChat(){
+  page(`<h1 style="margin:6px 0 14px">Inbox 💬</h1><div id="cl">${spin}</div>`);
+  try{const ids=await friendIds(),ps=await profilesByIds(ids),pr=await presenceOf(ids);
+    const {data}=await sb.from('direct_messages').select('sender_id,receiver_id,content,created_at').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order('created_at',{ascending:false}).limit(300);
+    const last={};(data||[]).forEach(m=>{const o=m.sender_id===user.id?m.receiver_id:m.sender_id;if(!last[o])last[o]=m});
+    const list=[...ids].sort((a,b)=>(last[b]?+new Date(last[b].created_at):0)-(last[a]?+new Date(last[a].created_at):0));
+    $('cl').innerHTML=list.length?list.map(i=>{const m=last[i];return `<div class="chatrow" data-chat="${i}">${av(ps[i],isOn(pr[i]))}<div class="grow"><div class="nm">${esc(nameOf(ps[i]))}</div><div class="sub">${m?(m.sender_id===user.id?'You: ':'')+esc(m.content.slice(0,42)):'Say hi 👋'}</div></div><div class="sub">${m?ago(m.created_at):''}</div></div>`}).join(''):'<div class="empty">No chats yet. Add friends in People, then message them here 💌</div>'}catch(e){$('cl').innerHTML=`<div class="empty">${esc(e.message)}</div>`}}
+let dmId=null,dmTimer=null,dmLast='';
+async function openChat(id){dmId=id;dmLast='';const ps=await profilesByIds([id]),pr=await presenceOf([id]);
+  $('d-name').textContent=nameOf(ps[id]);$('d-st').textContent=isOn(pr[id])?'● Online':(pr[id]?'Last seen '+ago(pr[id].last_seen):'');
+  $('dm').classList.remove('hidden');$('dmbox').innerHTML='';await loadDm(true);clearInterval(dmTimer);dmTimer=setInterval(()=>loadDm(false),3000)}
+async function loadDm(force){if(!dmId)return;const {data,error}=await sb.from('direct_messages').select('id,sender_id,receiver_id,content,created_at').or(`and(sender_id.eq.${user.id},receiver_id.eq.${dmId}),and(sender_id.eq.${dmId},receiver_id.eq.${user.id})`).order('created_at',{ascending:true}).limit(100);
+  if(error)return toast(error.message);const sig=data.length+(data[data.length-1]?.id||'');if(!force&&sig===dmLast)return;dmLast=sig;const box=$('dmbox'),stick=box.scrollTop+box.clientHeight>=box.scrollHeight-60||force;
+  box.innerHTML=data.length?data.map(m=>`<div class="m ${m.sender_id===user.id?'me':'th'}">${esc(m.content)}<small>${new Date(m.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<div class="empty">Say hi 👋</div>';if(stick)box.scrollTop=box.scrollHeight}
+$('d-form').onsubmit=async e=>{e.preventDefault();const t=$('d-in').value.trim();if(!t||!dmId)return;$('d-in').value='';const {error}=await sb.from('direct_messages').insert({sender_id:user.id,receiver_id:dmId,content:t});if(error)toast(error.message);loadDm(true)};
+$('d-back').onclick=()=>{$('dm').classList.add('hidden');clearInterval(dmTimer);dmId=null};
+
+/* ---------- Me ---------- */
+function editSheet(){sheet(`<h1 style="font-size:1.2rem">Edit profile ✏️</h1><input id="pn" maxlength="40" placeholder="Display name" value="${esc(me.display_name||'')}"><textarea id="pb" maxlength="200" placeholder="Bio">${esc(me.bio||'')}</textarea><div class="msg" id="pm"></div><button class="btn" id="psave">Save</button>`,true);
+  $('psave').onclick=async()=>{const {data,error}=await sb.from('profiles').update({display_name:$('pn').value.trim(),bio:$('pb').value.trim()}).eq('id',user.id).select().single();if(error)return $('pm').textContent=error.message;me=data;closeSheet();toast('Saved ✔');pMe()}}
+function pMe(){
+  const cur=localStorage.getItem('premika_theme2')||'Pop';
+  page(`<div class="pbanner"></div><div class="pme"><div class="av" style="${me.avatar_url?`background-image:url('${esc(me.avatar_url)}')`:''}">${me.avatar_url?'':esc(init(nameOf(me)))}</div><h1>${esc(nameOf(me))}</h1><div class="sub">@${esc(me.username)}</div><p style="margin-top:8px;color:var(--mut);font-size:.85rem">${esc(me.bio)||'No bio yet — add one!'}</p></div>
+  <div class="stats"><div class="stat"><b>🪙 ${Number(coins).toLocaleString()}</b><span>COINS</span></div><div class="stat"><b id="fc">…</b><span>FRIENDS</span></div><div class="stat"><b>${new Date(user.created_at).toLocaleDateString(undefined,{month:'short',year:'2-digit'})}</b><span>JOINED</span></div></div>
+  <div class="menu"><button id="m-edit"><span>✏️</span>Edit profile</button><button id="m-room"><span>🎙️</span>My party room</button><button id="m-out"><span>🚪</span>Log out</button></div>
+  <h2>🎨 Theme</h2><div class="sw">${Object.keys(THEMES).map(n=>`<button data-theme="${n}" title="${n}" class="${cur===n?'on':''}" style="background:linear-gradient(135deg,${THEMES[n][2]},${THEMES[n][3]})"></button>`).join('')}</div>`);
+  friendIds().then(a=>{if($('fc'))$('fc').textContent=a.length}).catch(()=>{});
+  $('m-edit').onclick=editSheet;$('m-room').onclick=myRoom;
+  $('m-out').onclick=async()=>{await sb.from('user_presence').upsert({user_id:user.id,is_online:false,last_seen:new Date().toISOString()},{onConflict:'user_id'});await sb.auth.signOut()}}
+
+/* ============================ VOICE ROOM ============================ */
+let R=null,rCh=null,chatCh=null,lk=null,seat=null,hand=false,mic=false,spk=true,locks=new Set(),admins=new Set(),pmap={};
+const staff=()=>R&&(R.owner_id===user.id||admins.has(user.id));
+async function enterRoom(room){
+  try{toast('Joining '+room.name+'…');
+    const {data:ok,error:e1}=await sb.rpc('premika_room_check_access',{_room_id:room.id});if(e1)throw e1;if(ok!==true)throw new Error('Is room mein aap ki entry allowed nahi.');
+    if(room.owner_id!==user.id){const {error}=await sb.rpc('join_room',{_room_id:room.id});if(error)throw error}
+    R=room;seat=null;hand=false;mic=false;$('b-mic').textContent='🎤';$('b-mic').classList.remove('rec');$('r-name').textContent='🌙 '+room.name;$('r-voice').textContent='Tap a seat to join the voice';
+    $('room').classList.remove('hidden');
+    const [{data:lk_},{data:ad}]=await Promise.all([sb.from('room_seat_locks').select('seat_no').eq('room_id',room.id),sb.from('room_admins').select('user_id').eq('room_id',room.id)]);
+    locks=new Set((lk_||[]).map(x=>Number(x.seat_no)));admins=new Set((ad||[]).map(x=>x.user_id));
+    await subSeats();await loadChat();
+    chatCh=sb.channel('room-chat-'+room.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'room_messages',filter:'room_id=eq.'+room.id},()=>loadChat()).subscribe()
+  }catch(e){toast('Room join failed: '+e.message)}}
+async function subSeats(){
+  if(rCh){await rCh.untrack();await sb.removeChannel(rCh)}
+  rCh=sb.channel('room-seats-'+R.id,{config:{presence:{key:user.id}}});
+  await new Promise((res,rej)=>{rCh.on('presence',{event:'sync'},drawSeats).on('presence',{event:'join'},drawSeats).on('presence',{event:'leave'},drawSeats)
+    .on('broadcast',{event:'react'},({payload})=>fx(payload?.emoji)).on('broadcast',{event:'kick'},({payload})=>{if(payload?.user_id===user.id&&payload?.room_id===R.id){toast('Aap ko room se kick kar diya gaya hai.');leaveRoom()}})
+    .subscribe(s=>{if(s==='SUBSCRIBED'){drawSeats();res()}else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(s))rej(new Error('Seats connection failed: '+s))})})}
+const people=()=>Object.values(rCh?.presenceState?.()||{}).flat().filter(p=>p&&p.user_id);
+function drawSeats(){
+  const occ={};people().forEach(p=>{if(p.seat!=null)occ[Number(p.seat)]=p});$('r-info').textContent='👥 '+people().length+' in room';
+  $('seats').innerHTML=[0,1,2,3,4,5,6].map(n=>{const p=occ[n],lock=n>0&&locks.has(n),a=(-90+(n-1)*60)*Math.PI/180,x=n===0?50:50+39*Math.cos(a),y=n===0?50:50+39*Math.sin(a);
+    const face=p?(p.avatar_url?`<span style="position:absolute;inset:0;border-radius:50%;background:url('${esc(p.avatar_url)}') center/cover"></span>`:esc(init(p.display_name||p.username))):(lock?'🔒':'＋');
+    return `<div class="seat ${n===0?'owner':''} ${p?'full':''} ${p&&speaking.has(p.user_id)?'talk':''}" data-seat="${n}" style="left:${x}%;top:${y}%"><div class="av">${face}${n===0?'<i class="crown">👑</i>':''}${p&&p.raised_hand?'<i class="hnd">✋</i>':''}</div><b>${p?esc(p.display_name||p.username)+(admins.has(p.user_id)?' ★':''):(n===0?'Owner':'Seat '+n)}</b></div>`}).join('')}
+async function track(){return rCh.track({user_id:user.id,username:me.username,display_name:nameOf(me),avatar_url:me.avatar_url||null,seat,raised_hand:hand,joined_at:new Date().toISOString()})}
+async function takeSeat(n){
+  if(n===0&&R.owner_id!==user.id)return toast('Owner seat sirf room owner ke liye hai.');
+  if(n>0){const {data:l}=await sb.from('room_seat_locks').select('seat_no').eq('room_id',R.id).eq('seat_no',n).maybeSingle();if(l){locks.add(n);drawSeats();return toast('Yeh seat lock hai.')}locks.delete(n)}
+  if(people().some(p=>Number(p.seat)===n&&p.user_id!==user.id))return toast('Seat pehle se occupied hai.');
+  try{seat=n;await track();$('r-voice').textContent='Seated ✔ — tap 🎤 to talk'}catch(e){seat=null;toast(e.message)}}
+$('seats').onclick=e=>{const el=e.target.closest('[data-seat]');if(!el)return;const n=Number(el.dataset.seat),p=people().find(x=>Number(x.seat)===n);
+  if(p){const mine=p.user_id===user.id;sheet(`<div class="nm" style="font-size:1.1rem">${esc(p.display_name||p.username)}</div><div class="sub">@${esc(p.username)}</div>${mine?`<button class="btn alt" data-do="stand">Leave seat</button>`:''}${!mine?`<button class="btn alt" data-do="dm" data-u="${p.user_id}">💬 Message</button><button class="btn alt" data-do="friend" data-u="${p.user_id}">➕ Add friend</button>`:''}${staff()&&!mine&&p.user_id!==R.owner_id?`<button class="btn" style="background:var(--hot);color:#fff" data-do="kick" data-u="${p.user_id}">Kick from room</button>`:''}${R.owner_id===user.id&&!mine?`<button class="btn alt" data-do="admin" data-u="${p.user_id}">${admins.has(p.user_id)?'Remove admin':'Make admin'}</button>`:''}`);return}
+  if(staff()&&n>0){const lk_=locks.has(n);sheet(`<div class="nm">Seat ${n}</div>${lk_?'':`<button class="btn" data-do="sit" data-n="${n}">Sit here</button>`}<button class="btn alt" data-do="lock" data-n="${n}">${lk_?'🔓 Unlock seat':'🔒 Lock seat'}</button>`);return}
+  takeSeat(n)};
+$('sheet').addEventListener('click',async e=>{const b=e.target.closest('[data-do]');if(!b)return;const a=b.dataset.do,u=b.dataset.u,n=Number(b.dataset.n);closeSheet();
+  if(a==='stand'){seat=null;hand=false;await rCh.untrack();await muteLk();drawSeats()}
+  if(a==='sit')takeSeat(n);
+  if(a==='lock'){const {error}=await sb.rpc('premika_room_set_seat_lock',{_room_id:R.id,_seat_no:n,_locked:!locks.has(n)});if(error)return toast(error.message);locks.has(n)?locks.delete(n):locks.add(n);drawSeats()}
+  if(a==='kick'){const {error}=await sb.rpc('premika_room_kick_user',{_room_id:R.id,_user_id:u});if(error)return toast(error.message);rCh.send({type:'broadcast',event:'kick',payload:{user_id:u,room_id:R.id}});toast('User kicked')}
+  if(a==='admin'){const {error}=await sb.rpc('manage_room_admin',{_room_id:R.id,_user_id:u,_action:admins.has(u)?'remove':'add'});if(error)return toast(error.message);admins.has(u)?admins.delete(u):admins.add(u);drawSeats();toast('Updated')}
+  if(a==='friend')addFriend(u,{set textContent(v){toast(v)},set disabled(v){}});
+  if(a==='dm'){toast('Pehle friend banayein, phir Chats mein message karein.')}});
+const fx=e=>{const sp=document.createElement('span');sp.textContent=e||'❤️';sp.style.left=(10+Math.random()*75)+'%';$('fx').appendChild(sp);setTimeout(()=>sp.remove(),2500)};
+$('b-react').onclick=()=>{if(!rCh)return;sheet(`<div class="emo">${['❤️','😂','🔥','👏','🎉','😍','🥳','💜','🌹','😎','🙌','💯'].map(x=>`<button data-emo="${x}">${x}</button>`).join('')}</div>`)};
+$('b-hand').onclick=async()=>{if(seat===null)return toast('Pehle seat par baithein.');hand=!hand;$('b-hand').classList.toggle('act',hand);await track()};
+/* LiveKit voice (token comes from your Supabase Edge Function "livekit-token") */
+const speaking=new Set();
+async function connectLk(){
+  if(lk&&lk.state==='connected')return lk;if(seat===null)throw new Error('Pehle kisi seat par baithein.');if(!window.LivekitClient)throw new Error('LiveKit SDK load nahi hui.');
+  const {data:s}=await sb.auth.getSession();const tok=s?.session?.access_token;if(!tok)throw new Error('Session expire — dobara login karein.');
+  $('r-voice').textContent='Connecting voice…';
+  const r=await fetch(LIVEKIT_TOKEN_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:SUPABASE_KEY},body:JSON.stringify({roomId:R.id,room_id:R.id,roomName:R.name,room_name:R.name,participantName:me.username,participant_name:me.username})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||j.message||'Token request failed ('+r.status+')');
+  const token=j.token||j.accessToken||j.access_token,url=j.url||j.livekitUrl||j.livekit_url||j.wsUrl;if(!token||!url)throw new Error('Token response mein token ya URL nahi mila.');
+  const {Room,RoomEvent}=window.LivekitClient;lk=new Room({adaptiveStream:true,dynacast:true});
+  lk.on(RoomEvent.TrackSubscribed,t=>{if(t.kind==='audio'){const a=t.attach();a.autoplay=true;a.playsInline=true;a.muted=!spk;a.className='lk-audio';document.body.appendChild(a)}});
+  lk.on(RoomEvent.ActiveSpeakersChanged,sp=>{speaking.clear();sp.forEach(x=>{const p=people().find(q=>q.username===x.identity||q.user_id===x.identity||q.username===x.name);if(p)speaking.add(p.user_id)});drawSeats()});
+  lk.on(RoomEvent.Disconnected,()=>{mic=false;$('b-mic').textContent='🎤';$('b-mic').classList.remove('rec')});
+  await lk.connect(url,token);$('r-voice').textContent='Voice connected ✔';return lk}
+async function muteLk(){mic=false;$('b-mic').textContent='🎤';$('b-mic').classList.remove('rec');try{if(lk&&lk.state==='connected')await lk.localParticipant.setMicrophoneEnabled(false)}catch(e){}}
+$('b-mic').onclick=async()=>{const b=$('b-mic');b.disabled=true;try{await connectLk();mic=!mic;await lk.localParticipant.setMicrophoneEnabled(mic);b.textContent=mic?'🔴':'🎤';b.classList.toggle('rec',mic);$('r-voice').textContent=mic?'Your microphone is live':'Microphone muted'}catch(e){mic=false;toast('Mic error: '+e.message)}b.disabled=false};
+$('b-spk').onclick=()=>{spk=!spk;$('b-spk').classList.toggle('act',spk);$('b-spk').textContent=spk?'🔊':'🔇';document.querySelectorAll('.lk-audio').forEach(a=>a.muted=!spk)};
+/* room chat */
+async function loadChat(){if(!R)return;const {data,error}=await sb.from('room_messages').select('id,user_id,content,created_at').eq('room_id',R.id).order('created_at',{ascending:true}).limit(80);if(error){$('rchat').textContent=error.message;return}
+  const miss=data.map(m=>m.user_id).filter(i=>!pmap[i]);if(miss.length)Object.assign(pmap,await profilesByIds(miss));
+  const box=$('rchat');box.innerHTML=data.length?data.slice(-12).map(m=>`<div class="bub"><b>${esc(nameOf(pmap[m.user_id]))}</b> ${esc(m.content)}</div>`).join(''):'<div class="bub">No messages yet. Say hello 👋</div>';box.scrollTop=box.scrollHeight}
+$('r-form').onsubmit=async e=>{e.preventDefault();const t=$('r-in').value.trim();if(!t||!R)return;$('r-in').value='';const {error}=await sb.from('room_messages').insert({room_id:R.id,user_id:user.id,content:t});if(error)toast(error.message)};
+$('r-menu').onclick=()=>{const link=APP_URL+'?room='+R.id;sheet(`<div class="nm">${esc(R.name)}</div><div class="sub" style="margin-bottom:6px">Invite link</div><input readonly value="${esc(link)}" onclick="this.select()"><button class="btn" data-copy="${esc(link)}">Copy invite link</button><button class="btn alt" data-do="leave">Leave room</button>`)};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>toast('Link copied ✔'),()=>toast('Link ko select karke copy karein'));closeSheet()}
+  if(e.target.closest('[data-do="leave"]')){closeSheet();leaveRoom()}});
+async function leaveRoom(){
+  try{await muteLk();if(lk){await lk.disconnect();lk=null}document.querySelectorAll('.lk-audio').forEach(a=>a.remove())}catch(e){}
+  if(rCh){await rCh.untrack();await sb.removeChannel(rCh);rCh=null}if(chatCh){await sb.removeChannel(chatCh);chatCh=null}
+  R=null;seat=null;speaking.clear();$('room').classList.add('hidden');if(user&&me?.username)setTab(tab)}
+$('r-back').onclick=leaveRoom;
+
+/* ============================ GLOBAL CLICKS ============================ */
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-room]');if(r){sb.from('rooms').select('id,name,owner_id').eq('id',r.dataset.room).maybeSingle().then(({data})=>data?enterRoom(data):toast('Room nahi mila'));return}
+  const c=e.target.closest('[data-chat]');if(c){openChat(c.dataset.chat);return}
+  const a=e.target.closest('[data-add]');if(a){addFriend(a.dataset.add,a);return}
+  const ac=e.target.closest('[data-acc]');if(ac){answerReq(ac.dataset.acc,'accepted');return}
+  const rj=e.target.closest('[data-rej]');if(rj){answerReq(rj.dataset.rej,'rejected');return}
+  const em=e.target.closest('[data-emo]');if(em){rCh&&rCh.send({type:'broadcast',event:'react',payload:{emoji:em.dataset.emo,user_id:user.id}});fx(em.dataset.emo);closeSheet();return}
+  if(e.target.closest('[data-golive]')){myRoom();return}
+  const th=e.target.closest('[data-theme]');if(th){applyTheme(th.dataset.theme);pMe()}});
+
+/* ============================ START ============================ */
+(async function(){
+  try{sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:localStorage}});
+    sb.auth.onAuthStateChange((ev,session)=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;recoverySheet();return}if(recovering)return;if(ev==='SIGNED_OUT')ui(null);else if(ev==='SIGNED_IN'&&(!user||user.id!==session?.user?.id))ui(session?.user||null)});
+    const {data,error}=await sb.auth.getSession();if(error)throw error;
+    if(recovering&&data.session){$('auth').classList.add('hidden');recoverySheet()}else{recovering=false;await ui(data.session?.user||null)}
+  }catch(e){amsg('Connection error: '+e.message)}
+})();
+</script>
+</body>
+</html>
